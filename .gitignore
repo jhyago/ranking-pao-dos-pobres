@@ -1,0 +1,14 @@
+# Raw Google Forms export: has students' full names. Stays only on the teacher's computer.
+dados/equipes-formulario-original.csv
+
+# Excel lock files while a report is open
+dados/~$*
+
+# Generated / installed
+node_modules/
+app/dist/
+app/src/data/data.json
+.vercel/
+
+# Personal editor settings
+.vscode/
