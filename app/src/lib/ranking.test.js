@@ -52,7 +52,7 @@ test('two accounts of the same person in one match: only the best counts', () =>
   assert.equal(team(r, '1').average, 95) // (100 + 90) / 2
 })
 
-test('unknown nickname becomes a new student outside any team; case is ignored', () => {
+test('unknown nickname stays "sem dono", outside any team; case is ignored', () => {
   const matches = [{ label: 'M1', players: [P('Mystery', 800), P('ANA', 400), P('mystery', 300)] }]
   const r = computeRanking({ matches, teams })
   assert.equal(r.players.find((p) => !p.identified).total, 800)

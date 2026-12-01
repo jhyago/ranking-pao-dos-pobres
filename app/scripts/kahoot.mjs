@@ -36,7 +36,8 @@ export function parseKahootReport(sheets) {
   const raw = sheets['Raw Report Data']
   if (!overview || !finals || !raw) throw new Error('not a Kahoot report (missing Overview, Final Scores or Raw Report Data)')
 
-  const title = overview[0][0].trim()
+  const title = (overview[0]?.[0] ?? '').trim()
+  if (!title) throw new Error('"Overview" has no title in its first cell')
   const playedOn = overview.find((r) => r[0] === 'Played on')
   if (!playedOn) throw new Error('Kahoot report without "Played on"')
 
